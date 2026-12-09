@@ -64,8 +64,12 @@ try {
     $salida = stream_get_contents($tuberias[1]);
     fclose($tuberias[1]);
 
-    if (proc_close($proceso) !== 0) {
-        error_log('Error al importar el horario: ' . $salida);
+    $codigo = proc_close($proceso);
+
+if ($codigo !== 0) {
+    openlog('importar-horario', LOG_PID, LOG_USER);
+    syslog(LOG_ERR, "Python terminó con código {$codigo}:\n" . trim($salida));
+    closelog();
         http_response_code(422);
         echo 'No se pudo importar la hoja. Verifica el nombre y el formato del Excel.';
     } else {
