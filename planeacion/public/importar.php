@@ -44,7 +44,7 @@ try {
     // Sustituye estas rutas por las de tu servidor.
     $comando = [
         '/usr/bin/python3',
-        __DIR__ . '/load_schedule.py',
+        '/opt/lampp/htdocs/Trazability/scrips/load_schedule.py',
         $ruta,
         '--sheet=' . $hoja,
     ];
