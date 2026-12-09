@@ -7,14 +7,25 @@
 </head>
 <body>
     <form action="importar.php" method="post" enctype="multipart/form-data">
-    <label for="excel">Archivo Excel</label>
+    <label for="excel">Planeacion Ensamble</label>
     <input id="excel" name="excel" type="file" accept=".xlsb,.xlsx" required>
 
     <label for="hoja">Nombre de la pestaña</label>
     <input id="hoja" name="hoja" type="text"
            placeholder="Sch Wk 11-23" maxlength="31" required>
 
-    <button type="submit">Importar a MariaDB</button>
+    <button type="submit">Importar Datos</button>
+</form>
+<br>
+<form action="importar2.php" method="post" enctype="multipart/form-data">
+    <label for="excel">Planeacion Corte</label>
+    <input id="excel" name="excel" type="file" accept=".xlsb,.xlsx" required>
+
+    <label for="hoja">Nombre de la pestaña</label>
+    <input id="hoja" name="hoja" type="text"
+           placeholder="Sch Wk 11-23" maxlength="31" required>
+
+    <button type="submit">Importar Datos</button>
 </form>
 </body>
 </html>
