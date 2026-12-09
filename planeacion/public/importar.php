@@ -42,12 +42,14 @@ try {
     }
 
     // Sustituye estas rutas por las de tu servidor.
-    $comando = [
-        '/usr/bin/python3',
-        '/opt/lampp/htdocs/Trazability/scrips/load_schedule.py',
-        $ruta,
-        '--sheet=' . $hoja,
-    ];
+   $comando = [
+    '/usr/bin/env',
+    '-u', 'LD_LIBRARY_PATH',
+    '/usr/bin/python3',
+    '/opt/lampp/htdocs/Trazability/scrips/load_schedule.py',
+    $ruta,
+    '--sheet=' . $hoja,
+];
 
     $descriptores = [
         0 => ['file', '/dev/null', 'r'],
