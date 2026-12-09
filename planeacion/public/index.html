@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargar Ensamble</title>
+</head>
+<body>
+    <form action="importar.php" method="post" enctype="multipart/form-data">
+    <label for="excel">Archivo Excel</label>
+    <input id="excel" name="excel" type="file" accept=".xlsb,.xlsx" required>
+
+    <label for="hoja">Nombre de la pestaña</label>
+    <input id="hoja" name="hoja" type="text"
+           placeholder="Sch Wk 11-23" maxlength="31" required>
+
+    <button type="submit">Importar a MariaDB</button>
+</form>
+</body>
+</html>
