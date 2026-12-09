@@ -1,31 +1,81 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cargar Ensamble</title>
+    <title>Cargar planeación</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <form action="importar.php" method="post" enctype="multipart/form-data">
-    <label for="excel">Planeacion Ensamble</label>
-    <input id="excel" name="excel" type="file" accept=".xlsb,.xlsx" required>
+<body class="bg-body-tertiary">
 
-    <label for="hoja">Nombre de la pestaña</label>
-    <input id="hoja" name="hoja" type="text"
-           placeholder="Sch Wk 11-23" maxlength="31" required>
+<main class="container py-5">
+    <h1 class="h3 mb-1">Cargar planeación</h1>
+    <p class="text-secondary mb-4">Elige el archivo de Excel y escribe el nombre de la pestaña que quieres importar.</p>
 
-    <button type="submit">Importar Datos</button>
-</form>
-<br>
-<form action="importar2.php" method="post" enctype="multipart/form-data">
-    <label for="excel">Planeacion Corte</label>
-    <input id="excel" name="excel" type="file" accept=".xlsb,.xlsx" required>
+    <div class="row g-4">
 
-    <label for="hoja">Nombre de la pestaña</label>
-    <input id="hoja" name="hoja" type="text"
-           placeholder="Sch Wk 11-23" maxlength="31" required>
+        <!-- Planeación Ensamble -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header fw-semibold">Planeación Ensamble</div>
+                <div class="card-body">
+                    <form action="importar.php" method="post" enctype="multipart/form-data" class="js-import">
+                        <div class="mb-3">
+                            <label for="excel-ensamble" class="form-label">Archivo de Excel</label>
+                            <input id="excel-ensamble" name="excel" type="file" class="form-control"
+                                   accept=".xlsb,.xlsx" required>
+                            <div class="form-text">Formatos permitidos: .xlsx y .xlsb</div>
+                        </div>
 
-    <button type="submit">Importar Datos</button>
-</form>
+                        <div class="mb-4">
+                            <label for="hoja-ensamble" class="form-label">Nombre de la pestaña</label>
+                            <input id="hoja-ensamble" name="hoja" type="text" class="form-control"
+                                   placeholder="Sch Wk 11-23" maxlength="31" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Importar datos</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Planeación Corte -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header fw-semibold">Planeación Corte</div>
+                <div class="card-body">
+                    <form action="importar2.php" method="post" enctype="multipart/form-data" class="js-import">
+                        <div class="mb-3">
+                            <label for="excel-corte" class="form-label">Archivo de Excel</label>
+                            <input id="excel-corte" name="excel" type="file" class="form-control"
+                                   accept=".xlsb,.xlsx" required>
+                            <div class="form-text">Formatos permitidos: .xlsx y .xlsb</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="hoja-corte" class="form-label">Nombre de la pestaña</label>
+                            <input id="hoja-corte" name="hoja" type="text" class="form-control"
+                                   placeholder="Sch Wk 11-23" maxlength="31" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Importar datos</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<script>
+    // Evita doble envío y muestra que la importación está en proceso.
+    document.querySelectorAll('form.js-import').forEach(form => {
+        form.addEventListener('submit', () => {
+            const btn = form.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Importando…';
+        });
+    });
+</script>
 </body>
 </html>
