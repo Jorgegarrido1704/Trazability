@@ -1,6 +1,4 @@
--- =====================================================================
---  Schedule Plan vs Actual (ASSY) - MariaDB 10.4+ (probado en 10.11)
--- =====================================================================
+
 CREATE DATABASE IF NOT EXISTS schedule_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE schedule_db;
 

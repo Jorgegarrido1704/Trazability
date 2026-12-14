@@ -50,7 +50,7 @@ try {
         if (!array_key_exists($m, $maquinas) || $m === 'totales') {
             continue; // ignora máquinas desconocidas
         }
-
+/*
         if ($m === 'M6' && $row['estado'] === 'Corte') {
             $maquinas['M6'] = (int) $row['cantidad'];
         } 
@@ -63,9 +63,11 @@ try {
         if($m === 'M4' && $row['estado'] === 'Corte') {
             $maquinas['M4'] = (int) $row['cantidad'];
         }
-        
-        if ($m !== 'M6' && $m !== 'M2' && $m !== 'M4' && $m !== 'M5'  && $row['estado'] === 'RUN') {
+        */
+        if ($m === 'M3' ) {
             $maquinas[$m] = (int) round($row['cantidad'] / 2);
+        }else {
+            $maquinas[$m] = (int) round($row['cantidad']);
         }
         
     }
