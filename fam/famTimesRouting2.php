@@ -4,7 +4,7 @@ require "../app/conection.php";
 //Conection de tiempo de ruteo. 
 
 
-$registrosMPS = mysqli_query($con,"SELECT DISTINCT pn FROM `tiemposderuteo` ORDER BY pn ASC");
+
 
 echo "<table border='1' cellpadding='5' cellspacing='0' align='center' style='width: 60%;'>";
 echo "<thead>";
