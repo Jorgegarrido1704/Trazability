@@ -19,10 +19,10 @@ echo "</thead>";
 echo "<tbody>";    
 
     
-    $datos_de_trabajo= mysqli_query($con,"SELECT   processtime, setupTime FROM `tiemposderuteo` WHERE pn = '$pn' ORDER BY id ASC");
+    $datos_de_trabajo= mysqli_query($con,"SELECT * FROM `tiemposderuteo` WHERE  ORDER BY pn ASC");
    
     while ($row2 = mysqli_fetch_assoc($datos_de_trabajo)) {
-          echo "<tr><td>{$row['pn']}</td>";
+          echo "<tr><td>{$row2['pn']}</td>";
          $processtime = $row2['processtime'];
          $setupTime = $row2['setupTime'];
     echo "<td style='font-weight:bold;'>{$processtime}</td><td style='font-weight:bold;'>{$setupTime}</td>";
