@@ -9,8 +9,11 @@ echo "<table border='1' cellpadding='5' cellspacing='0' align='center' style='wi
 echo "<thead>";
 //echo "<tr><th>PN</th><th>Work</th><th>Process Time (hrs)</th><th>Setup Time (hrs)</th></tr>";
 echo "<tr><th>Numero de parte</th>
+<th>Cables Espaciales</th><th>Cables Espaciales Set Up</th>
 <th>Corte</th><th>Corte Set Up</th>
 <th>Liberacion</th><th>Liberacion Set Up</th>
+<th>Empalmes</th><th>Empalmes Set Up</th>
+<th>Sub-Ensamble</th><th>Sub-Ensamble Set Up</th>
 <th>Ensamble</th><th>Ensamble Set Up</th>
 <th>Loom</th><th>Loom Set Up</th>
 <th>Calidad</th><th>Calidad Set Up</th>
