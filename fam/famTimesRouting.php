@@ -20,13 +20,18 @@ echo "<tbody>";
 
     
     $datos_de_trabajo= mysqli_query($con,"SELECT * FROM `tiemposderuteo`   ORDER BY pn ASC");
-   
+     $pn='';
     while ($row2 = mysqli_fetch_assoc($datos_de_trabajo)) {
-          echo "<tr><td>{$row2['pn']}</td>";
+          if($pn ===''){
+               $pn = $row2['pn'];
+          echo "<tr><td>{$pn}</td>";
+          }elseif($pn !== '' && $pn !== $row2['pn']){
+               $pn = $row2['pn'];
+              echo "</tr><tr><td>{$pn}</td>";
+          }
          $processtime = $row2['processtime'];
          $setupTime = $row2['setupTime'];
     echo "<td style='font-weight:bold;'>{$processtime}</td><td style='font-weight:bold;'>{$setupTime}</td>";
-    echo "</tr>";
     }
    
 
