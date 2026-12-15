@@ -19,7 +19,7 @@ echo "</thead>";
 echo "<tbody>";    
 
     
-    $datos_de_trabajo= mysqli_query($con,"SELECT * FROM `tiemposderuteo` WHERE  ORDER BY pn ASC");
+    $datos_de_trabajo= mysqli_query($con,"SELECT * FROM `tiemposderuteo`   ORDER BY pn ASC");
    
     while ($row2 = mysqli_fetch_assoc($datos_de_trabajo)) {
           echo "<tr><td>{$row2['pn']}</td>";
