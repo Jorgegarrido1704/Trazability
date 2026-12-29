@@ -73,7 +73,8 @@ $user=$_SESSION['usuario']??"Sergio";
     </div>
         <br>
     <div align="center">
-        <form    method="POST" name="form" id="form" action="conection_bd.php"  >
+<!-- action="conection_bd.php" -->
+        <form    method="POST" name="form" id="form" action="error.html"  >
             <label >Work Order</label>
             <input type="text" id="wo" name="wo" minlength="6" required  onfocus onchange="BuscarInformacion(this.value);" >
             <br><br>
